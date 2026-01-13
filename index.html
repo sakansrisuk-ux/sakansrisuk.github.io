@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakan Srisuk - 8-Bit Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: #0a0a0a;
+            color: #00ff00;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Pixel Art Border */
+        .pixel-border {
+            border: 4px solid;
+            border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00) 1;
+            box-shadow: 
+                0 0 10px rgba(255, 0, 255, 0.5),
+                0 0 20px rgba(0, 255, 255, 0.5),
+                inset 0 0 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .pixel-border::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0.5;
+        }
+
+        /* Scanline Effect */
+        .scanlines {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scanlines::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+        }
+
+        /* Glitch Effect */
+        @keyframes glitch {
+            0%, 100% { 
+                text-shadow: 2px 2px #ff00ff, -2px -2px #00ffff; 
+            }
+            25% { 
+                text-shadow: -2px 2px #ffff00, 2px -2px #ff00ff; 
+            }
+            50% { 
+                text-shadow: 2px -2px #00ffff, -2px 2px #ffff00; 
+            }
+            75% { 
+                text-shadow: -2px -2px #ff00ff, 2px 2px #00ffff; 
+            }
+        }
+
+        .glitch-text {
+            animation: glitch 3s infinite;
+        }
+
+        /* Blink Animation */
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0; }
+        }
+
+        .blink {
+            animation: blink 2s infinite;
+        }
+
+        /* Pixel Button */
+        .pixel-btn {
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            color: #000;
+            border: 3px solid #fff;
+            padding: 12px 24px;
+            font-size: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s;
+            box-shadow: 
+                0 0 10px rgba(255, 0, 255, 0.5),
+                0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .pixel-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 20px rgba(255, 0, 255, 0.8),
+                0 0 30px rgba(0, 255, 255, 0.8);
+        }
+
+        .pixel-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Stats Bar */
+        .stat-bar {
+            background: #1a1a1a;
+            border: 2px solid #00ff00;
+            height: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #00ffff);
+            transition: width 1s ease-out;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        /* Pixel Avatar */
+        .pixel-avatar {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff00ff, #00ffff, #ffff00);
+            border: 4px solid #fff;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 
+                0 0 20px rgba(255, 0, 255, 0.5),
+                0 0 40px rgba(0, 255, 255, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Retro Grid Background */
+        .retro-grid {
+            background-image: 
+                linear-gradient(rgba(255, 0, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Neon Text */
+        .neon-text {
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #ff00ff,
+                0 0 40px #ff00ff,
+                0 0 80px #ff00ff;
+        }
+
+        .neon-cyan {
+            color: #00ffff;
+            text-shadow: 
+                0 0 5px #00ffff,
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 40px #00ffff;
+        }
+
+        .neon-yellow {
+            color: #ffff00;
+            text-shadow: 
+                0 0 5px #ffff00,
+                0 0 10px #ffff00,
+                0 0 20px #ffff00;
+        }
+
+        /* Responsive Text */
+        @media (max-width: 768px) {
+            body { font-size: 8px; }
+            h1 { font-size: 16px; }
+            h2 { font-size: 14px; }
+            h3 { font-size: 12px; }
+            .pixel-avatar { width: 150px; height: 150px; }
+        }
+
+        /* Skill Icons */
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff00ff, #00ffff);
+            border: 3px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .skill-icon:hover {
+            transform: rotate(10deg) scale(1.1);
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 3px solid #00ffff;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: particle-float 10s infinite;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="scanlines retro-grid">
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header / Hero Section -->
+    <section class="min-h-screen flex items-center justify-center p-4 md:p-8">
+        <div class="pixel-border bg-black bg-opacity-80 p-6 md:p-12 max-w-4xl w-full">
+            <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                <!-- Pixel Avatar -->
+                <div class="pixel-avatar flex items-center justify-center">
+                    <svg width="160" height="160" viewBox="0 0 16 16" style="image-rendering: pixelated;">
+                        <!-- Pixel Art Face -->
+                        <rect x="4" y="2" width="8" height="10" fill="#FFD700"/>
+                        <rect x="5" y="5" width="2" height="2" fill="#000"/>
+                        <rect x="9" y="5" width="2" height="2" fill="#000"/>
+                        <rect x="6" y="8" width="4" height="1" fill="#000"/>
+                        <rect x="3" y="3" width="2" height="6" fill="#FFD700"/>
+                        <rect x="11" y="3" width="2" height="6" fill="#FFD700"/>
+                    </svg>
+                </div>
+
+                <!-- Hero Text -->
+                <div class="flex-1 text-center md:text-left">
+                    <div class="text-xs md:text-sm text-cyan-400 mb-2 blink">>>> LOADING PROFILE...</div>
+                    <h1 class="text-2xl md:text-4xl neon-text mb-4 glitch-text">MR. SAKAN SRISUK</h1>
+                    <div class="text-sm md:text-base neon-cyan mb-6">
+                        <p class="mb-2">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="384b595359564b4a514b4d53785f55595154165b5755">[email&#160;protected]</a></p>
+                        <p>📱 0957232591</p>
+                    </div>
+                    <div class="text-xs md:text-sm space-y-1">
+                        <p class="text-yellow-300">🎓 จบการศึกษา: <span class="neon-yellow">2570</span></p>
+                        <p class="text-purple-300">💼 เริ่มทำงาน: <span class="text-white">2568</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs md:text-sm">
+                <div class="text-center p-4 border-2 border-pink-500">
+                    <div class="text-pink-500 font-bold">LEVEL</div>
+                    <div class="text-2xl text-white mt-2">∞</div>
+                </div>
+                <div class="text-center p-4 border-2 border-cyan-500">
+                    <div class="text-cyan-500 font-bold">EXP</div>
+                    <div class="text-2xl text-white mt-2">9999</div>
+                </div>
+                <div class="text-center p-4 border-2 border-yellow-500">
+                    <div class="text-yellow-500 font-bold">SKILLS</div>
+                    <div class="text-2xl text-white mt-2">MAX</div>
+                </div>
+                <div class="text-center p-4 border-2 border-green-500">
+                    <div class="text-green-500 font-bold">STATUS</div>
+                    <div class="text-2xl text-white mt-2">READY</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="min-h-screen flex items-center justify-center p-4 md:p-8">
+        <div class="pixel-border bg-black bg-opacity-80 p-6 md:p-12 max-w-4xl w-full">
+            <h2 class="text-xl md:text-3xl neon-cyan mb-8 text-center">
+                <span class="blink">▶</span> ABOUT ME <span class="blink">◀</span>
+            </h2>
+            
+            <div class="space-y-6 text-xs md:text-sm">
+                <div class="p-6 border-2 border-purple-500 bg-purple-900 bg-opacity-20">
+                    <p class="text-purple-300 leading-relaxed">
+                        สวัสดีครับ! ผม <span class="neon-text">สกันต์ ศรีสุข</span> เป็นคนที่ชอบการวิเคราะห์ปัญหาและหาทางออกที่สร้างสรรค์ 
+                        ด้วยความสามารถในการสื่อสารและวางแผนที่ดี ผมพร้อมที่จะรับมือกับทุกความท้าทาย!
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 border-2 border-cyan-500 bg-cyan-900 bg-opacity-20">
+                        <h3 class="text-cyan-400 mb-2">📚 การศึกษา</h3>
+                        <p class="text-white">จบการศึกษาปี 2570</p>
+                    </div>
+                    <div class="p-4 border-2 border-yellow-500 bg-yellow-900 bg-opacity-20">
+                        <h3 class="text-yellow-400 mb-2">💼 ประสบการณ์</h3>
+                        <p class="text-white">เริ่มทำงานปี 2568</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RPG Stats Section -->
+    <section class="min-h-screen flex items-center justify-center p-4 md:p-8">
+        <div class="pixel-border bg-black bg-opacity-80 p-6 md:p-12 max-w-4xl w-full">
+            <h2 class="text-xl md:text-3xl neon-yellow mb-8 text-center">
+                <span class="blink">★</span> SAKAN'S TOPGUN STRENGTHS <span class="blink">★</span>
+            </h2>
+            
+            <div class="space-y-6">
+                <!-- Analysis -->
+                <div>
+                    <div class="flex justify-between mb-2 text-xs md:text-sm">
+                        <span class="text-pink-400">🔍 การวิเคราะห์ (ANALYSIS)</span>
+                        <span class="text-white">95/100</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%" data-width="95%"></div>
+                    </div>
+                </div>
+
+                <!-- Communication -->
+                <div>
+                    <div class="flex justify-between mb-2 text-xs md:text-sm">
+                        <span class="text-cyan-400">💬 การสื่อสาร (COMMUNICATION)</span>
+                        <span class="text-white">90/100</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%; background: linear-gradient(90deg, #00ffff, #ff00ff)" data-width="90%"></div>
+                    </div>
+                </div>
+
+                <!-- Creativity -->
+                <div>
+                    <div class="flex justify-between mb-2 text-xs md:text-sm">
+                        <span class="text-yellow-400">✨ ความสร้างสรรค์ (CREATIVITY)</span>
+                        <span class="text-white">88/100</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%; background: linear-gradient(90deg, #ffff00, #ff00ff)" data-width="88%"></div>
+                    </div>
+                </div>
+
+                <!-- Planning -->
+                <div>
+                    <div class="flex justify-between mb-2 text-xs md:text-sm">
+                        <span class="text-purple-400">📋 การวางแผน (PLANNING)</span>
+                        <span class="text-white">92/100</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-fill" style="width: 0%; background: linear-gradient(90deg, #ff00ff, #ffff00)" data-width="92%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievement Unlocked -->
+            <div class="mt-8 p-4 border-2 border-yellow-400 bg-yellow-900 bg-opacity-20 text-center">
+                <p class="text-yellow-400 text-xs md:text-sm blink">🏆 ACHIEVEMENT UNLOCKED: TOP PERFORMER 🏆</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="min-h-screen flex items-center justify-center p-4 md:p-8">
+        <div class="pixel-border bg-black bg-opacity-80 p-6 md:p-12 max-w-4xl w-full">
+            <h2 class="text-xl md:text-3xl neon-text mb-8 text-center">
+                <span class="blink">⚡</span> SPECIAL ABILITIES <span class="blink">⚡</span>
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="skill-icon mx-auto mb-2">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-purple-400">วิเคราะห์</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="skill-icon mx-auto mb-2">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-cyan-400">สื่อสาร</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="skill-icon mx-auto mb-2">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6m5.2-13.2 4.2-4.2m-4.2 14.4 4.2 4.2M1 12h6m6 0h6m-13.2-5.2-4.2-4.2m4.2 14.4-4.2 4.2"></path>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-yellow-400">สร้างสรรค์</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="skill-icon mx-auto mb-2">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-pink-400">วางแผน</p>
+                </div>
+            </div>
+
+            <!-- Hobbies -->
+            <div class="mt-12">
+                <h3 class="text-lg md:text-xl neon-cyan mb-6 text-center">🎮 SIDE QUESTS (งานอดิเรก)</h3>
+                <div class="grid md:grid-cols-3 gap-4 text-xs md:text-sm">
+                    <div class="p-4 border-2 border-green-500 bg-green-900 bg-opacity-20 text-center">
+                        <p class="text-green-400">🎵 ฟังเพลง</p>
+                    </div>
+                    <div class="p-4 border-2 border-blue-500 bg-blue-900 bg-opacity-20 text-center">
+                        <p class="text-blue-400">🎬 ดูหนัง</p>
+                    </div>
+                    <div class="p-4 border-2 border-red-500 bg-red-900 bg-opacity-20 text-center">
+                        <p class="text-red-400">🎌 J-Pop</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="min-h-screen flex items-center justify-center p-4 md:p-8 mb-8">
+        <div class="pixel-border bg-black bg-opacity-80 p-6 md:p-12 max-w-4xl w-full">
+            <h2 class="text-xl md:text-3xl neon-text mb-8 text-center">
+                <span class="blink">📡</span> CONTACT TERMINAL <span class="blink">📡</span>
+            </h2>
+            
+            <div class="space-y-6">
+                <div class="contact-card">
+                    <div class="flex items-center gap-4">
+                        <svg class="w-8 h-8 md:w-12 md:h-12 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <div class="flex-1">
+                            <p class="text-xs text-gray-400">EMAIL</p>
+                            <p class="text-sm md:text-base text-cyan-400"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d5a6b4beb4bba6a7bca6a0be95b2b8b4bcb9fbb6bab8">[email&#160;protected]</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="flex items-center gap-4">
+                        <svg class="w-8 h-8 md:w-12 md:h-12 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                        <div class="flex-1">
+                            <p class="text-xs text-gray-400">PHONE</p>
+                            <p class="text-sm md:text-base text-pink-400">0957232591</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <button class="pixel-btn" onclick="alert('✨ ขอบคุณที่สนใจผลงานของผม! พร้อมทำงานร่วมกันได้ทันที ✨')">
+                        >>> PRESS START <<<
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-12 text-center text-xs text-gray-500">
+                <p class="blink">█ GAME OVER - PRESS START TO CONTINUE █</p>
+                <p class="mt-2">© 2025 Sakan Srisuk - All Rights Reserved</p>
+            </div>
+        </div>
+    </section>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Animate stats bars on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const statFills = document.querySelectorAll('.stat-fill');
+                statFills.forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }, 500);
+        });
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            
+            // Random colors
+            const colors = ['#ff00ff', '#00ffff', '#ffff00'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            particlesContainer.appendChild(particle);
+        }
+
+        // Console Easter Egg
+        console.log('%c🎮 GAME START! 🎮', 'font-family: "Press Start 2P"; font-size: 20px; color: #00ffff; text-shadow: 0 0 10px #00ffff;');
+        console.log('%c>>> Loading Sakan\'s Profile...', 'font-family: "Press Start 2P"; font-size: 12px; color: #00ff00;');
+        console.log('%c[OK] Profile loaded successfully!', 'font-family: "Press Start 2P"; font-size: 12px; color: #ffff00;');
+        console.log('%c💎 Hidden Achievement Unlocked: Console Explorer! 💎', 'font-family: "Press Start 2P"; font-size: 12px; color: #ff00ff;');
+    </script>
+
+<script>
+/**
+ * Iframe 元素高亮注入脚本
+ * 需要在目标网站中引入此脚本来支持跨域 iframe 高亮功能
+ *
+ * 使用方法：
+ * 1. 将此脚本添加到目标网站的 HTML 中
+ * 2. 或通过浏览器扩展、用户脚本等方式注入
+ */
+
+(function () {
+  "use strict";
+
+  // 检查是否在 iframe 中
+  if (window.self === window.top) {
+    return; // 不在 iframe 中，不执行
+  }
+
+  // 检查是否已经初始化过
+  if (window.__iframeHighlightInitialized) {
+    return;
+  }
+  window.__iframeHighlightInitialized = true;
+  console.log("Iframe 高亮脚本已加载");
+
+  // 创建高亮覆盖层
+  var overlay = document.createElement("div");
+  overlay.id = "iframe-highlight-overlay";
+  overlay.style.cssText = "\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100vw;\n    height: 100vh;\n    pointer-events: none;\n    z-index: 999999;\n    overflow: hidden;\n  ";
+
+  // 创建悬停高亮框（虚线边框）
+  var highlightBox = document.createElement("div");
+  highlightBox.id = "iframe-highlight-box";
+  highlightBox.style.cssText = "\n    position: absolute;\n    border: 2px dashed #007AFF;\n    background: rgba(0, 122, 255, 0.08);\n    pointer-events: none;\n    display: none;\n    transition: all 0.1s ease;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8);\n    border-radius: 2px;\n  ";
+
+  // 创建选中节点的常驻高亮框（实线边框）
+  var selectedBox = document.createElement("div");
+  selectedBox.id = "iframe-selected-box";
+  selectedBox.style.cssText = "\n    position: absolute;\n    border: 2px solid #007AFF;\n    pointer-events: none;\n    display: none;\n    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 107, 53, 0.4);\n    border-radius: 2px;\n    z-index: 1000000;\n  ";
+
+  // 创建悬停标签显示
+  var tagLabel = document.createElement("div");
+  tagLabel.id = "iframe-tag-label";
+  tagLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 2px 6px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 2px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000001;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);\n    font-weight: 500;\n  ";
+
+  // 创建选中节点标签
+  var selectedLabel = document.createElement("div");
+  selectedLabel.id = "iframe-selected-label";
+  selectedLabel.style.cssText = "\n    position: absolute;\n    background: #007AFF;\n    color: white;\n    padding: 3px 8px;\n    font-size: 11px;\n    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\n    border-radius: 3px;\n    pointer-events: none;\n    display: none;\n    white-space: nowrap;\n    z-index: 1000002;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);\n    font-weight: 600;\n  ";
+  overlay.appendChild(highlightBox);
+  overlay.appendChild(selectedBox);
+  overlay.appendChild(tagLabel);
+  overlay.appendChild(selectedLabel);
+  document.body.appendChild(overlay);
+
+  // 存储当前选中的元素
+  var selectedElement = null;
+  var highlightEnabled = false;
+
+  // 更新选中元素的高亮显示
+  function updateSelectedHighlight(element) {
+    console.log("updateSelectedHighlight called with:", element);
+    if (!element) {
+      selectedBox.style.display = "none";
+      selectedLabel.style.display = "none";
+      selectedElement = null;
+      console.log("Cleared selected highlight");
+      return;
+    }
+    selectedElement = element;
+    var rect = element.getBoundingClientRect();
+    console.log("Selected element rect:", rect);
+
+    // 更新选中高亮框位置
+    selectedBox.style.display = "block";
+    selectedBox.style.left = "".concat(rect.left - 2, "px");
+    selectedBox.style.top = "".concat(rect.top - 2, "px");
+    selectedBox.style.width = "".concat(rect.width + 4, "px");
+    selectedBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新选中标签位置和内容
+    selectedLabel.style.display = "block";
+    selectedLabel.textContent = "\u2713 <".concat(element.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 28;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 5) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    var labelWidth = selectedLabel.offsetWidth || 100; // 预估宽度
+    if (labelLeft + labelWidth > window.innerWidth - 10) {
+      labelLeft = window.innerWidth - labelWidth - 10;
+    }
+    selectedLabel.style.left = "".concat(Math.max(5, labelLeft), "px");
+    selectedLabel.style.top = "".concat(labelTop, "px");
+    console.log("Selected highlight positioned at:", {
+      left: selectedBox.style.left,
+      top: selectedBox.style.top,
+      width: selectedBox.style.width,
+      height: selectedBox.style.height
+    });
+  }
+  function getElementSelector(element) {
+    if (!(element instanceof Element)) throw new Error('Argument must be a DOM element');
+    var segments = [];
+    var current = element;
+    while (current !== document.documentElement) {
+      var selector = '';
+      // 优先检查唯一ID
+      if (current.id && document.querySelectorAll("#".concat(current.id)).length === 1) {
+        segments.unshift("#".concat(current.id));
+        break; // ID唯一，无需继续向上
+      }
+
+      // 生成类名选择器（取第一个有效类名）
+      var classes = Array.from(current.classList).filter(function (c) {
+        return !c.startsWith('js-');
+      });
+      var className = classes.length > 0 ? ".".concat(classes[0]) : '';
+
+      // 生成位置索引（nth-child）
+      var tag = current.tagName.toLowerCase();
+      if (!className) {
+        var siblings = Array.from(current.parentNode.children);
+        var index = siblings.findIndex(function (el) {
+          return el === current;
+        }) + 1;
+        selector = "".concat(tag, ":nth-child(").concat(index, ")");
+      } else {
+        selector = className;
+      }
+      segments.unshift(selector);
+      current = current.parentElement;
+    }
+
+    // 处理根元素
+    if (current === document.documentElement) {
+      segments.unshift('html');
+    }
+    return segments.join(' > ');
+  }
+
+  // 获取元素文本内容
+  function getElementText(element) {
+    var _element$textContent;
+    if (element.tagName === "INPUT") {
+      return element.value || element.placeholder || "";
+    }
+    if (element.tagName === "TEXTAREA") {
+      return element.value || element.placeholder || "";
+    }
+    var text = ((_element$textContent = element.textContent) === null || _element$textContent === void 0 ? void 0 : _element$textContent.trim()) || "";
+    return text.length > 50 ? text.substring(0, 50) + "..." : text;
+  }
+
+  // 获取元素属性信息
+  function getElementAttributes(element) {
+    var attrs = {};
+    for (var i = 0; i < element.attributes.length; i++) {
+      var attr = element.attributes[i];
+      attrs[attr.name] = attr.value;
+    }
+    return attrs;
+  }
+
+  // 鼠标悬停事件处理
+  function handleMouseOver(e) {
+    if (!highlightEnabled) return;
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免高亮 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 如果是已选中的元素，不显示悬停高亮
+    if (target === selectedElement) {
+      highlightBox.style.display = "none";
+      tagLabel.style.display = "none";
+      return;
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+
+    // 更新悬停高亮框位置
+    highlightBox.style.display = "block";
+    highlightBox.style.left = "".concat(rect.left - 2, "px");
+    highlightBox.style.top = "".concat(rect.top - 2, "px");
+    highlightBox.style.width = "".concat(rect.width + 4, "px");
+    highlightBox.style.height = "".concat(rect.height + 4, "px");
+
+    // 更新标签位置和内容
+    tagLabel.style.display = "block";
+    tagLabel.textContent = "<".concat(target.tagName.toLowerCase(), ">");
+
+    // 计算标签位置，确保不超出视窗
+    var labelTop = rect.top - 22;
+    var labelLeft = rect.left;
+
+    // 如果标签会超出顶部，显示在元素下方
+    if (labelTop < 0) {
+      labelTop = rect.bottom + 5;
+    }
+
+    // 如果标签会超出右侧，向左调整
+    if (labelLeft + tagLabel.offsetWidth > window.innerWidth) {
+      labelLeft = window.innerWidth - tagLabel.offsetWidth - 5;
+    }
+    tagLabel.style.left = "".concat(Math.max(0, labelLeft), "px");
+    tagLabel.style.top = "".concat(labelTop, "px");
+
+    // 发送消息到父窗口
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 鼠标离开事件处理
+  function handleMouseOut(e) {
+    if (!highlightEnabled) return;
+    var relatedTarget = e.relatedTarget;
+
+    // 如果鼠标移动到高亮相关元素上，不隐藏高亮
+    if (relatedTarget && (relatedTarget === highlightBox || relatedTarget === tagLabel || relatedTarget === overlay || relatedTarget === selectedBox || relatedTarget === selectedLabel)) {
+      return;
+    }
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-hover",
+        data: null,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 点击事件处理
+  function handleClick(e) {
+    var target = e.target;
+    if (!target || target === overlay || target === highlightBox || target === tagLabel || target === selectedBox || target === selectedLabel) {
+      return;
+    }
+
+    // 避免处理 html 和 body 元素
+    if (target === document.documentElement || target === document.body) {
+      return;
+    }
+
+    // 检查是否是交互元素，这些元素需要保留默认行为
+    var isInteractiveElement = ['input', 'textarea', 'select', 'button', 'a'].includes(target.tagName.toLowerCase());
+
+    // 如果高亮功能启用，对于非交互元素阻止默认行为和事件传播
+    if (highlightEnabled) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var rect = target.getBoundingClientRect();
+    var selector = getElementSelector(target);
+    var text = getElementText(target);
+    var attributes = getElementAttributes(target);
+    console.log("Element clicked:", {
+      tagName: target.tagName,
+      selector: selector,
+      rect: rect
+    });
+
+    // 立即更新选中高亮
+    updateSelectedHighlight(target);
+
+    // 隐藏悬停高亮，因为现在是选中状态
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    var elementInfo = {
+      tagName: target.tagName.toLowerCase(),
+      rect: {
+        left: rect.left,
+        top: rect.top,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+        x: rect.x,
+        y: rect.y
+      },
+      selector: selector,
+      text: text,
+      attributes: attributes,
+      url: window.location.href,
+      path: window.location.pathname,
+      timestamp: Date.now()
+    };
+    try {
+      window.parent.postMessage({
+        type: "iframe-element-click",
+        data: elementInfo,
+        source: "iframe-highlight-injector"
+      }, "*");
+    } catch (error) {
+      console.warn("无法发送消息到父窗口:", error);
+    }
+  }
+
+  // 监听来自父窗口的消息
+  function handleParentMessage(event) {
+    console.log("Received message from parent:", event.data);
+    if (event.data.type === "iframe-highlight-toggle") {
+      var enabled = event.data.enabled;
+      console.log("Highlight toggle:", enabled);
+      if (enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "enable-iframe-highlight") {
+      console.log("Enable iframe highlight");
+      enableHighlight();
+    } else if (event.data.type === "disable-iframe-highlight") {
+      console.log("Disable iframe highlight");
+      disableHighlight();
+    } else if (event.data.type === "toggle-iframe-highlight") {
+      var _enabled = event.data.enabled !== undefined ? event.data.enabled : !highlightEnabled;
+      console.log("Toggle iframe highlight to:", _enabled);
+      if (_enabled) {
+        enableHighlight();
+      } else {
+        disableHighlight();
+      }
+    } else if (event.data.type === "update-selected-element") {
+      var selector = event.data.selector;
+      console.log("Update selected element with selector:", selector);
+      if (selector) {
+        try {
+          var element = document.querySelector(selector);
+          console.log("Found element by selector:", element);
+          updateSelectedHighlight(element);
+        } catch (error) {
+          console.warn("Failed to select element:", error);
+          updateSelectedHighlight(null);
+        }
+      } else {
+        updateSelectedHighlight(null);
+      }
+    } else if (event.data.type === "clear-selected-element") {
+      console.log("Clear selected element");
+      updateSelectedHighlight(null);
+    }
+  }
+
+  // 启用高亮功能
+  function enableHighlight() {
+    console.log("Enabling highlight");
+    document.addEventListener("mouseover", handleMouseOver, true);
+    document.addEventListener("mouseout", handleMouseOut, true);
+    document.addEventListener("click", handleClick, true);
+    highlightEnabled = true;
+    overlay.style.display = "block";
+  }
+
+  // 禁用高亮功能
+  function disableHighlight() {
+    console.log("Disabling highlight");
+    highlightEnabled = false;
+    // 保持事件监听器，但通过 highlightEnabled 变量控制行为
+    // 这样可以保留选中状态的显示
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    // 不隐藏 selectedBox 和 selectedLabel，保留选中状态
+  }
+
+  // 完全禁用高亮功能（移除所有监听器）
+  function fullyDisableHighlight() {
+    console.log("Fully disabling highlight");
+    highlightEnabled = false;
+    document.removeEventListener("mouseover", handleMouseOver, true);
+    document.removeEventListener("mouseout", handleMouseOut, true);
+    document.removeEventListener("click", handleClick, true);
+    overlay.style.display = "none";
+    highlightBox.style.display = "none";
+    tagLabel.style.display = "none";
+    selectedBox.style.display = "none";
+    selectedLabel.style.display = "none";
+  }
+
+  // 添加事件监听
+  enableHighlight();
+  window.addEventListener("message", handleParentMessage);
+
+  // 暴露全局函数供外部调用
+  window.__iframeHighlightControl = {
+    enable: enableHighlight,
+    disable: disableHighlight,
+    fullyDisable: fullyDisableHighlight,
+    isEnabled: function isEnabled() {
+      return highlightEnabled;
+    },
+    getSelectedElement: function getSelectedElement() {
+      return selectedElement;
+    },
+    updateSelected: updateSelectedHighlight,
+    // 通过消息发送开关控制
+    sendToggleMessage: function sendToggleMessage(enabled) {
+      window.parent.postMessage({
+        type: 'iframe-highlight-status',
+        enabled: enabled || highlightEnabled,
+        source: 'iframe-highlight-injector'
+      }, '*');
+    }
+  };
+
+  // 通知父窗口脚本已加载
+  try {
+    window.parent.postMessage({
+      type: "iframe-highlight-ready",
+      data: {
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        timestamp: Date.now()
+      },
+      source: "iframe-highlight-injector"
+    }, "*");
+  } catch (error) {
+    console.warn("无法发送就绪消息到父窗口:", error);
+  }
+
+  // 清理函数
+  window.__iframeHighlightCleanup = function () {
+    fullyDisableHighlight();
+    window.removeEventListener("message", handleParentMessage);
+    if (overlay.parentElement) {
+      overlay.parentElement.removeChild(overlay);
+    }
+    delete window.__iframeHighlightInitialized;
+    delete window.__iframeHighlightCleanup;
+  };
+})();
+
+</script>
+</body>
+</html>
